@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESRT Quality Sound: Pro Audio Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e9ecef;--card:#ffffff;--ink:#14171a;--muted:#5a636d;--line:#cfd5db;
+  --amber:#ffb020;--amber-ink:#1a1200;--green:#35d07f;--red:#ff4d4d;
+  --panel:#101214;--panel2:#181b1f;--panel-line:#2b3037;--panel-ink:#eceff2;--panel-muted:#929ba6;
+  --head:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--body:'Barlow',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0e10;--card:#15181c;--ink:#eceff2;--muted:#98a1ac;--line:#2b3037;}}
+:root[data-theme="dark"]{--bg:#0c0e10;--card:#15181c;--ink:#eceff2;--muted:#98a1ac;--line:#2b3037}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:10}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--panel);color:var(--panel-ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:9;border-bottom:1px solid var(--panel-line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:700 1.35rem var(--head);letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.led{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.logo small{font:500 .85rem var(--body);color:var(--panel-muted);letter-spacing:0}
+.cartbtn{background:var(--amber);color:var(--amber-ink);border:0;border-radius:4px;padding:9px 16px;font:700 1rem var(--head);letter-spacing:.04em;cursor:pointer}
+.hero{background:var(--panel);color:var(--panel-ink);padding:56px 0;background-image:radial-gradient(circle at 85% 20%,#1d232a 0,transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font:700 clamp(2.6rem,7vw,5rem)/.95 var(--head);margin:0 0 18px;letter-spacing:.01em;text-transform:none}
+.hero p{max-width:48ch;margin:0 0 26px;color:var(--panel-muted);font-size:1.1rem}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-block;background:var(--amber);color:var(--amber-ink);font:700 1.05rem var(--head);letter-spacing:.04em;padding:12px 24px;border-radius:4px;text-decoration:none}
+.cta.ghost{background:transparent;color:var(--panel-ink);border:1.5px solid var(--panel-line)}
+.meter{background:var(--panel2);border:1px solid var(--panel-line);border-radius:8px;padding:16px 18px 12px;position:relative}
+.meter .scale{display:flex;justify-content:space-between;color:var(--panel-muted);font:600 .75rem var(--body);margin-bottom:8px}
+.bars{display:flex;gap:5px;height:170px}
+.bars i{flex:1;background:linear-gradient(to top,var(--green) 0 62%,var(--amber) 62% 84%,var(--red) 84%);
+  -webkit-mask:repeating-linear-gradient(to top,#000 0 7px,transparent 7px 10px);mask:repeating-linear-gradient(to top,#000 0 7px,transparent 7px 10px);
+  clip-path:inset(var(--a,40%) 0 0 0);animation:lvl var(--t,1.2s) ease-in-out infinite alternate}
+@keyframes lvl{from{clip-path:inset(var(--a,40%) 0 0 0)}to{clip-path:inset(var(--b,10%) 0 0 0)}}
+.meter .cap{display:flex;justify-content:space-between;margin-top:10px;font:600 .8rem var(--body);color:var(--panel-muted)}
+.shop{padding:44px 0 56px}
+.shop h2{font:700 2.2rem/1 var(--head);margin:0 0 8px;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:7px 15px;font:600 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--panel);color:var(--amber);border-color:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:140px;background:var(--panel);background-image:repeating-linear-gradient(90deg,#14171a 0 2px,transparent 2px 5px);display:grid;place-items:center;color:var(--amber);position:relative;border-bottom:3px solid var(--amber)}
+.pic::before,.pic::after{content:"";position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:#3a4048;box-shadow:inset 0 0 0 2px #14171a}
+.pic::before{left:10px}.pic::after{right:10px}
+.pic svg{width:70px;height:70px}
+.tag{position:absolute;left:14px;bottom:8px;font:600 .75rem var(--body);color:var(--panel-muted)}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font:700 1.4rem/1.1 var(--head);margin:0;letter-spacing:.02em}
+.body p{margin:0;color:var(--muted);font-size:.92rem}
+.prices{display:flex;gap:24px;margin-top:auto;padding-top:12px;font-size:.85rem;color:var(--muted)}
+.prices b{display:block;font:700 1.5rem/1.1 var(--head);color:var(--ink)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;border-radius:4px;padding:10px 6px;font:700 1rem var(--head);letter-spacing:.04em;cursor:pointer}
+.buy{background:var(--amber);color:var(--amber-ink);border:0}
+.hire{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.how{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 0}
+.how h2{font:700 1.8rem var(--head);margin:0 0 14px}
+.how ol{margin:0;padding-left:20px;display:grid;gap:8px;max-width:62ch}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);color:var(--panel-ink);z-index:21;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);border-left:1px solid var(--panel-line)}
+.drawer.on{transform:none}
+.scroll{flex:1;overflow:auto;display:grid;gap:12px;align-content:start;padding-right:2px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dh h2{font:700 1.7rem var(--head);margin:0;letter-spacing:.03em}
+.x{background:none;border:0;color:var(--panel-ink);font-size:1.7rem;cursor:pointer}
+.line{background:var(--panel2);border:1px solid var(--panel-line);border-radius:6px;padding:10px 12px;display:grid;gap:6px}
+.line .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.qty{display:flex;align-items:center;gap:10px;color:var(--panel-muted);font-size:.88rem}
+.qty button{width:30px;height:30px;border-radius:4px;border:1px solid var(--panel-line);background:var(--panel);color:var(--panel-ink);font-size:1.1rem;cursor:pointer}
+.rm{margin-left:auto;background:none!important;border:0!important;color:var(--amber)!important;font:600 .85rem var(--body)!important;width:auto!important}
+.empty{color:var(--panel-muted);padding:12px 0}
+fieldset{border:1px solid var(--panel-line);border-radius:6px;margin:0;padding:12px;display:grid;gap:10px;background:var(--panel2)}
+legend{font:700 1rem var(--head);letter-spacing:.04em;padding:0 6px;color:var(--amber)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1.5px solid var(--panel-line);border-radius:6px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--amber);background:#221b07}
+.opt input{margin-top:4px;accent-color:#ffb020}
+.opt b{display:block}.opt span{color:var(--panel-muted);font-size:.85rem}
+.field{display:grid;gap:4px;font-size:.85rem;color:var(--panel-muted)}
+.field input{background:var(--panel);border:1px solid var(--panel-line);border-radius:4px;color:var(--panel-ink);padding:10px;font:400 1rem var(--body)}
+.bank{border:1px dashed var(--amber);border-radius:6px;padding:10px 12px;font-size:.9rem;display:none}
+.bank.on{display:block}
+.bank div{display:flex;justify-content:space-between;gap:10px}
+.bank div span:first-child{color:var(--panel-muted)}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em;margin:6px 0 0}
+.tot{border-top:1px solid var(--panel-line);padding-top:12px;margin-top:12px}
+.tot .row{display:flex;justify-content:space-between;font:700 1.5rem var(--head);margin-bottom:10px}
+.place{width:100%;background:var(--amber);color:var(--amber-ink);border:0;border-radius:4px;padding:13px;font:700 1.15rem var(--head);letter-spacing:.04em;cursor:pointer}
+.place:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:.8rem;color:var(--panel-muted);margin:10px 0 0}
+.done{display:none;text-align:center;padding:30px 6px}
+.done.on{display:block}
+.done h3{font:700 1.8rem var(--head);margin:8px 0}
+.done .led{margin:0 auto;width:14px;height:14px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.bars{height:120px}}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}.bars i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spk" viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="22" r="6" fill="currentColor"/><circle cx="32" cy="42" r="10" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  <symbol id="i-amp" viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="18" cy="33" r="4" fill="currentColor"/><circle cx="30" cy="33" r="4" fill="currentColor"/><rect x="40" y="30" width="12" height="6" fill="currentColor"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 64 64"><rect x="24" y="6" width="16" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30c0 10 7 16 16 16s16-6 16-16M32 46v12M22 58h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 64 64"><rect x="4" y="18" width="56" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 18v28M28 18v28M40 18v28M52 18v28" stroke="currentColor" stroke-width="3"/><rect x="12" y="18" width="8" height="16" fill="currentColor"/><rect x="24" y="18" width="8" height="16" fill="currentColor"/><rect x="36" y="18" width="8" height="16" fill="currentColor"/></symbol>
+  <symbol id="i-cab" viewBox="0 0 64 64"><path d="M8 20c20 0 4 24 24 24s6-24 24-24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="4" y="14" width="10" height="12" rx="2" fill="currentColor"/><rect x="50" y="14" width="10" height="12" rx="2" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="led"></span>ESRT QUALITY SOUND<small>Samoa</small></div>
+    <button class="cartbtn" id="open" aria-label="Open your order">ORDER (<span id="count">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Professional sound for every stage.</h1>
+      <p>Speakers, amplifiers, mixers, cordless mics and instrument gear for churches, schools, bands and events across Samoa. Buy it or hire it, with setup and support from a family team.</p>
+      <div class="btns"><a class="cta" href="#shop">Shop the gear</a><a class="cta ghost" href="#how">How ordering works</a></div>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div class="scale"><span>-40</span><span>-20</span><span>-10</span><span>0 dB</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="cap"><span>MASTER OUT</span><span>CLEAN SIGNAL</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="shop" class="shop">
+  <div class="wrap">
+    <h2>Gear for sale and hire</h2>
+    <p class="sub">Add items to buy or hire. At checkout, pay at pickup or by bank transfer, and we confirm everything on WhatsApp.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How ordering works</h2>
+    <ol>
+      <li>Add the gear you want to buy or hire.</li>
+      <li>Choose how to pay: pay at pickup, or bank transfer.</li>
+      <li>Place your order. It opens on WhatsApp so we can confirm stock and dates.</li>
+      <li>Collect from our store, or we deliver, set up and pack down.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">ESRT Quality Sound, Samoa. Demo site: products, prices, bank details and the WhatsApp number are examples only (WST, VAGST not included).</div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+  <div class="dh"><h2>YOUR ORDER</h2><button class="x" id="close" aria-label="Close order">×</button></div>
+  <div class="scroll" id="scroll">
+    <div id="lines" style="display:grid;gap:10px"></div>
+    <fieldset id="payset">
+      <legend>Payment method</legend>
+      <label class="opt"><input type="radio" name="pay" value="Pay at pickup" checked><div><b>Pay at pickup</b><span>Pay in cash when you collect your order from our store.</span></div></label>
+      <label class="opt"><input type="radio" name="pay" value="Bank transfer"><div><b>Bank transfer</b><span>Transfer to our account, then send us proof of payment.</span></div></label>
+      <div class="bank" id="bank">
+        <div><span>Bank</span><span>Your bank name</span></div>
+        <div><span>Account name</span><span>ESRT Quality Sound</span></div>
+        <div><span>Account no.</span><span>000 000 000</span></div>
+        <div><span>Reference</span><span id="ref">ESRT-0000</span></div>
+      </div>
+    </fieldset>
+    <fieldset id="cust">
+      <legend>Your details</legend>
+      <label class="field">Full name<input id="name" autocomplete="name"></label>
+      <label class="field">Phone or WhatsApp<input id="phone" inputmode="tel" autocomplete="tel"></label>
+    </fieldset>
+  </div>
+  <div class="done" id="done">
+    <span class="led"></span>
+    <h3>ORDER SENT</h3>
+    <p id="donemsg"></p>
+    <button class="place" id="again">Start a new order</button>
+  </div>
+  <div class="tot" id="tot">
+    <div class="row"><span>Estimated total</span><span id="total">0.00</span></div>
+    <button class="place" id="place" disabled>Place order</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note">Estimate only. We confirm final prices, availability and delivery in your quotation.</p>
+  </div>
+</aside>
+
+<script>
+var PHONE="68570000000"; // placeholder: replace with your WhatsApp number (country code first, no +)
+var P=[
+ {id:1,n:"15-inch Active Speaker",c:"Speakers",i:"spk",d:"Powered full-range speaker for halls, churches and events.",buy:950,hire:90},
+ {id:2,n:"12-inch Monitor Speaker",c:"Speakers",i:"spk",d:"Floor monitor so performers can hear themselves.",buy:620,hire:60},
+ {id:3,n:"Power Amplifier 2x500W",c:"Amplifiers",i:"amp",d:"Two-channel amp for passive speaker systems.",buy:1400,hire:110},
+ {id:4,n:"Digital Mixer 16 Channel",c:"Amplifiers",i:"amp",d:"Mix bands, choirs and speeches with ease.",buy:2900,hire:220},
+ {id:5,n:"Cordless Mic (Handheld)",c:"Cordless Mics",i:"mic",d:"Wireless handheld with receiver, clear and reliable.",buy:480,hire:40},
+ {id:6,n:"Cordless Headset Mic",c:"Cordless Mics",i:"mic",d:"Hands-free for preachers, MCs and teachers.",buy:520,hire:45},
+ {id:7,n:"61-key Keyboard",c:"Instrument Gear",i:"key",d:"Touch-sensitive keyboard with stand and lead.",buy:1100,hire:100},
+ {id:8,n:"Cable Kit (XLR + Speaker)",c:"Cables",i:"cab",d:"Everything you need to connect a standard setup.",buy:140,hire:25}
+];
+var cats=["All"].concat(P.map(function(p){return p.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var cat="All",cart=[],ref="";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return n.toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2})};
+function newRef(){ref="ESRT-"+String(Math.floor(1000+Math.random()*9000));$("ref").textContent=ref}
+function meters(){
+  var h="";for(var k=0;k<18;k++){var a=30+Math.random()*40,b=Math.random()*25;
+    h+='<i style="--a:'+a+'%;--b:'+b+'%;--t:'+(0.7+Math.random()*1.1).toFixed(2)+'s"></i>'}
+  $("bars").innerHTML=h;
+}
+function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("")}
+function grid(){
+  $("grid").innerHTML=P.filter(function(p){return cat==="All"||p.c===cat}).map(function(p){
+    return '<article class="card"><div class="pic"><svg aria-hidden="true"><use href="#i-'+p.i+'"/></svg><span class="tag">'+p.c+'</span></div>'+
+    '<div class="body"><h3>'+p.n+'</h3><p>'+p.d+'</p>'+
+    '<div class="prices"><span>Buy<b>'+fmt(p.buy)+'</b></span><span>Hire per day<b>'+fmt(p.hire)+'</b></span></div>'+
+    '<div class="acts"><button class="buy" data-a="buy" data-id="'+p.id+'">ADD TO BUY</button><button class="hire" data-a="hire" data-id="'+p.id+'">ADD TO HIRE</button></div></div></article>';
+  }).join("");
+}
+function find(id){return P.filter(function(p){return p.id===id})[0]}
+function add(id,mode){
+  var f=cart.filter(function(l){return l.id===id&&l.mode===mode})[0];
+  if(f)f.q++;else cart.push({id:id,mode:mode,q:1});
+  showForm();draw();open();
+}
+function total(){return cart.reduce(function(s,l){var p=find(l.id);return s+(l.mode==="buy"?p.buy:p.hire)*l.q},0)}
+function draw(){
+  var count=0;
+  $("lines").innerHTML=cart.length?cart.map(function(l,k){
+    var p=find(l.id),u=l.mode==="buy"?p.buy:p.hire;count+=l.q;
+    return '<div class="line"><div class="t"><span>'+p.n+'</span><span>'+fmt(u*l.q)+'</span></div>'+
+    '<div class="qty"><span>'+(l.mode==="buy"?"Buy":"Hire per day")+' at '+fmt(u)+'</span>'+
+    '<button data-k="'+k+'" data-d="-1" aria-label="Fewer">−</button><span>'+l.q+(l.mode==="hire"?" day"+(l.q>1?"s":""):"")+'</span><button data-k="'+k+'" data-d="1" aria-label="More">+</button>'+
+    '<button class="rm" data-k="'+k+'" data-d="x">Remove</button></div></div>';
+  }).join(""):'<div class="empty">Your order is empty. Add gear to buy or hire to get started.</div>';
+  $("count").textContent=count;$("total").textContent=fmt(total());
+  $("place").disabled=!cart.length;
+}
+function payMethod(){return document.querySelector('input[name="pay"]:checked').value}
+function showForm(){$("scroll").style.display="grid";$("tot").style.display="block";$("done").classList.remove("on")}
+function open(){$("drawer").classList.add("on");$("scrim").classList.add("on");$("drawer").setAttribute("aria-hidden","false")}
+function close(){$("drawer").classList.remove("on");$("scrim").classList.remove("on");$("drawer").setAttribute("aria-hidden","true")}
+function place(){
+  var nm=$("name").value.trim(),ph=$("phone").value.trim();
+  if(!cart.length)return;
+  if(!nm||!ph){$("err").textContent="Enter your name and phone number so we can confirm your order.";return}
+  $("err").textContent="";
+  var pm=payMethod();
+  var msg="Talofa ESRT Quality Sound, new order "+ref+"\nName: "+nm+"\nPhone: "+ph+"\n\n"+cart.map(function(l){
+    var p=find(l.id);return "- "+l.q+" x "+p.n+(l.mode==="buy"?" (buy)":" (hire, "+l.q+" day"+(l.q>1?"s":"")+")")}).join("\n")+
+    "\n\nEstimated total: WST "+fmt(total())+"\nPayment: "+pm+(pm==="Bank transfer"?" (I will send proof of payment, reference "+ref+")":" (I will pay when I collect)");
+  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  $("scroll").style.display="none";$("tot").style.display="none";$("done").classList.add("on");
+  $("donemsg").textContent=pm==="Bank transfer"
+    ?"Order "+ref+" is ready. Transfer WST "+fmt(total())+" using reference "+ref+", then send your proof of payment on WhatsApp."
+    :"Order "+ref+" is ready. We will confirm stock and a pickup time on WhatsApp. Pay when you collect.";
+}
+$("chips").onclick=function(e){var c=e.target.getAttribute("data-c");if(c){cat=c;chips();grid()}};
+$("grid").onclick=function(e){var b=e.target.closest("button[data-a]");if(b)add(+b.getAttribute("data-id"),b.getAttribute("data-a"))};
+$("lines").onclick=function(e){
+  var b=e.target.closest("button[data-k]");if(!b)return;
+  var k=+b.getAttribute("data-k"),d=b.getAttribute("data-d");
+  if(d==="x")cart.splice(k,1);else{cart[k].q+=+d;if(cart[k].q<1)cart.splice(k,1)}
+  draw();
+};
+$("payset").onchange=function(){$("bank").classList.toggle("on",payMethod()==="Bank transfer")};
+$("place").onclick=place;
+$("again").onclick=function(){cart=[];newRef();showForm();draw()};
+$("open").onclick=open;$("close").onclick=close;$("scrim").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+newRef();meters();chips();grid();draw();
+</script>
+</body>
+</html>
